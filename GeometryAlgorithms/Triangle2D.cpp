@@ -13,3 +13,11 @@ Triangle2D::Triangle2D(
 {
 
 }
+
+double Triangle2D::Area() const
+{
+	Vector2D ab = A.VectorTo(B);
+	Vector2D ac = A.VectorTo(C);
+	double area = std::abs(0.5 * (ab.Cross(ac)));  // use the absolute value (returns a negative value in case of CW)
+	return area;
+}
