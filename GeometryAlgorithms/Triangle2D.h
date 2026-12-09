@@ -16,4 +16,5 @@ public:
 
 public:
 	double Area() const;
+	int Orientation() const;
 };
