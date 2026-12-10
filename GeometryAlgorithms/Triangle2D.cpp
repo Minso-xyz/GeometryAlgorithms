@@ -42,3 +42,18 @@ int Triangle2D::Orientation() const
 
 	return 0;   // Collinear
 }
+
+bool Triangle2D::PointInTriangle(Point2D point) const
+{
+	Triangle2D ABC(A, B, C);
+	Triangle2D ABP(A,B,point);
+	Triangle2D PBC(point, B,C);
+	Triangle2D CAP(C,A,point);
+
+	constexpr double epsilon = 1e-9;
+
+	double totalArea = ABC.Area();
+	double subArea = ABP.Area() + PBC.Area() + CAP.Area();
+
+	return std::abs(totalArea - subArea) < epsilon;  // between 0 & epsilon returns true
+}

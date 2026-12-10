@@ -17,4 +17,5 @@ public:
 public:
 	double Area() const;
 	int Orientation() const;
+	bool PointInTriangle(Point2D point) const;
 };
